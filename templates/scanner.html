@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h1>Live website scanner</h1><p class="mut">Scans analyse the website's HTML and scripts, while Playwright with Chromium executes JavaScript and observes browser behaviour, redirects, popups and network requests. No user clicks are performed. If API keys are set, the domain name and URL are sent to VirusTotal / Google Safe Browsing.</p>
+<div class="card row"><input id="u" placeholder="example.com" autofocus><button class="btn" id="go">Start scan</button><button class="ghost" id="stop" hidden>Cancel</button></div><p id="err" class="High"></p>
+<div class="card"><ol class="stages">{% for s in stages %}<li id="s{{loop.index0}}">{{s}}</li>{% endfor %}</ol><p id="msg" class="mut"></p></div>{% endblock %}
+{% block js %}<script src="{{ url_for('static', filename='js/app.js') }}"></script>{% endblock %}

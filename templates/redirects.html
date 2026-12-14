@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block c %}<h1>Redirect chain · scan #{{s.id}} {% if s.mode=='demo' %}<span class="pill demo">DEMO MODE</span>{% endif %}</h1>
+<p class="mut"><a href="/scan/{{s.id}}">← Back to scan</a> · {{s.url}} · status: {{s.status}}</p><div class="card">{% include "_redirects.html" %}</div>{% endblock %}

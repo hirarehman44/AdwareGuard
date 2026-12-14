@@ -1,0 +1,5 @@
+# Changes in this version
+New files: scanner/evidence.py, scanner/compare.py, templates/compare.html, templates/redirects.html, templates/_redirects.html, static/js/compare.js, tests/helpers.py, tests/test_static_analysis.py, tests/test_reputation_mocked.py, tests/test_compare.py, tests/test_redirects_evidence.py, tests/test_simulation_lab.py, tests/test_integration.py.
+Modified: app.py, database/db.py, scanner/website_scanner.py, scanner/reputation.py, scanner/risk_engine.py, scanner/url_validator.py, templates/base.html, scan.html, settings.html, about.html, static/css/style.css (appended only), static/js/radar.js, README.md.
+Unmodified: all original tests (tests/test_core.py, test_browser.py, conftest.py), demo_sites/, requirements.txt, .env.example.
+Behaviour notes: static+observed popup findings both still count (35 points on the popup demo, as before); only the new redirect findings share a dedupe group. Database: new table `redirect_hops`, new column `scan_findings.grp`, added automatically.

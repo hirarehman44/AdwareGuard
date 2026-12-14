@@ -1,0 +1,5 @@
+pytest -q tests  (Linux, Python 3.12.3, Chromium via Playwright 1.63)
+Run from a clean extraction of AdwareGuard_v2_3.zip:
+........................................................................ [ 54%]
+............................................................             [100%]
+132 passed in 62.60s (0:01:02)

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block c %}<h1>Simulation lab <span class="pill demo">DEMO MODE</span></h1><p class="mut">Runs AdwareGuard against harmless local test pages. Results are labelled demo and never counted in dashboard statistics.</p>
+<div class="grid2">{% for k,l in demos.items() %}<form class="card" method="post" action="/simulation/run/{{k}}"><h3>{{l}}</h3><button class="btn">Run scan</button></form>{% endfor %}</div>
+<div class="card"><h3>Recent demo runs</h3>{% for r in runs %}<p><a href="/scan/{{r.id}}">{{r.url}}</a> {{r.score}} {{r.classification}}</p>{% else %}<p class="mut">None yet.</p>{% endfor %}</div>{% endblock %}

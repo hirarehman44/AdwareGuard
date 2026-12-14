@@ -1,0 +1,12 @@
+{# Redirect chain visualisation. Needs `chain` (scanner.evidence.redirect_chain). Every hop shown is a stored record. #}
+<p class="mut">Initial URL: <code>{{chain.initial_url}}</code>{% if chain.reconstructed %} · <span class="Medium">reconstructed from the event log (this scan predates hop recording)</span>{% endif %}</p>
+<div class="grid2">{% for key, lane in chain.lanes.items() %}<div class="lane"><h4>{{lane.label}}</h4>
+{% if lane.note %}<p class="{{'Medium' if not lane.available else 'mut'}}">{% if not lane.available %}⚠ {% endif %}{{lane.note}}</p>{% endif %}
+{% if lane.available or lane.hops %}<ol class="hops"><li class="hop start"><span class="tag">START</span><div><code>{{chain.initial_url}}</code></div></li>
+{% for h in lane.hops %}{% set t = (h.ts[11:] if h.ts else '') %}
+{% if h.kind == 'final' %}<li class="hop final"><span class="tag ok">FINAL · HTTP {{h.status}}</span><div><code>{{h.from_url}}</code><small>{{t}}</small></div></li>
+{% elif h.kind == 'truncated' %}<li class="hop"><span class="tag blocked">INCOMPLETE</span><div>{{h.note}}<small>last address: <code>{{h.from_url}}</code></small></div></li>
+{% elif h.kind == 'blocked' or h.blocked %}<li class="hop blk"><span class="tag blocked">BLOCKED{% if h.status %} · {{h.status}}{% endif %}</span><div><code>{{h.to_url}}</code><small>{{h.note}}</small></div></li>
+{% elif h.kind == 'client-side' %}<li class="hop"><span class="tag cs">CLIENT-SIDE</span><div><code>{{h.to_url}}</code><small>{{t}} · {{h.note}}</small></div></li>
+{% else %}<li class="hop"><span class="tag http">HTTP {{h.status}}</span><div><code>{{h.to_url}}</code><small>{{t}} · from <code>{{h.from_url}}</code></small></div></li>{% endif %}{% endfor %}</ol>{% endif %}</div>{% endfor %}</div>
+<p class="mut">HTTP redirects come from server responses (status codes shown). Client-side navigation is a page script or meta refresh seen by Chromium; the initiating script is not determined. Only recorded hops are shown; nothing is inferred.</p>
